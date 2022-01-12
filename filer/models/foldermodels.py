@@ -2,18 +2,19 @@
 
 from __future__ import absolute_import, unicode_literals
 
+from urllib.parse import quote as urlquote
+
 import mptt
 from django.conf import settings
 from django.contrib.auth import models as auth_models
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
-from django.utils.http import urlquote
 from django.utils.translation import ugettext_lazy as _
 
 from . import mixins
 from .. import settings as filer_settings
-from ..utils.compatibility import python_2_unicode_compatible
+from six import python_2_unicode_compatible
 
 try:
     from django.urls import reverse

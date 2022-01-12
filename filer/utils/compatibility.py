@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 from __future__ import absolute_import, unicode_literals
 
+import six
 import sys
 
 import django
-from django.utils import six
 from django.utils.text import Truncator
 
 try:
@@ -56,7 +56,7 @@ try:
         return klass
 except ImportError:
     force_unicode = lambda s: str(s)
-    from django.utils.encoding import python_2_unicode_compatible  # flake8: noqa
+    from six import python_2_unicode_compatible  # flake8: noqa
 
 
 def get_delete_permission(opts):

@@ -3,13 +3,13 @@ from __future__ import absolute_import, unicode_literals
 
 import json
 import os
+from six import StringIO
 import tempfile
 
 from django.conf import settings
 from django.core.files import File as DjangoFile
 from django.core.management import call_command
 from django.test import TestCase
-from django.utils.six import StringIO
 
 from .. import settings as filer_settings
 from ..models import Folder

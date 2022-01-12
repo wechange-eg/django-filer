@@ -3,6 +3,7 @@
 from __future__ import absolute_import, unicode_literals
 
 import hashlib
+from six import python_2_unicode_compatible
 import os
 from datetime import datetime
 
@@ -15,7 +16,6 @@ from django.utils.translation import ugettext_lazy as _
 from . import mixins
 from .. import settings as filer_settings
 from ..fields.multistorage_file import MultiStorageFileField
-from ..utils.compatibility import python_2_unicode_compatible
 from .foldermodels import Folder
 
 try:

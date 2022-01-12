@@ -5,6 +5,8 @@ from __future__ import absolute_import, division, unicode_literals
 import itertools
 import os
 import re
+from urllib.parse import quote as urlquote
+from urllib.parse import unquote as urlunquote
 from collections import OrderedDict
 
 from django import forms
@@ -19,7 +21,6 @@ from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
 from django.utils.encoding import force_text
 from django.utils.html import escape
-from django.utils.http import urlquote, urlunquote
 from django.utils.safestring import mark_safe
 from django.utils.translation import ugettext as _
 from django.utils.translation import ugettext_lazy, ungettext
