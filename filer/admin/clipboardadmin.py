@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import absolute_import
 
-from django.conf.urls import url
+from django.urls import path
 from django.contrib import admin
 from django.forms.models import modelform_factory
 from django.http import JsonResponse
@@ -41,19 +41,19 @@ class ClipboardAdmin(admin.ModelAdmin):
 
     def get_urls(self):
         return [
-            url(r'^operations/paste_clipboard_to_folder/$',
+            path('operations/paste_clipboard_to_folder/',
                 self.admin_site.admin_view(views.paste_clipboard_to_folder),
                 name='filer-paste_clipboard_to_folder'),
-            url(r'^operations/discard_clipboard/$',
+            path('operations/discard_clipboard/',
                 self.admin_site.admin_view(views.discard_clipboard),
                 name='filer-discard_clipboard'),
-            url(r'^operations/delete_clipboard/$',
+            path('operations/delete_clipboard/',
                 self.admin_site.admin_view(views.delete_clipboard),
                 name='filer-delete_clipboard'),
-            url(r'^operations/upload/(?P<folder_id>[0-9]+)/$',
+            path('operations/upload/<int:folder_id>/',
                 ajax_upload,
                 name='filer-ajax_upload'),
-            url(r'^operations/upload/no_folder/$',
+            path('operations/upload/no_folder/',
                 ajax_upload,
                 name='filer-ajax_upload'),
         ] + super(ClipboardAdmin, self).get_urls()

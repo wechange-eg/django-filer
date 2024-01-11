@@ -8,14 +8,14 @@ from django.utils.timezone import now
 from .files import get_valid_filename
 
 try:
-    from django.utils.encoding import force_text
+    from django.utils.encoding import force_str
 except ImportError:
     # Django < 1.5
-    from django.utils.encoding import force_unicode as force_text
+    from django.utils.encoding import force_unicode as force_str
 
 
 def by_date(instance, filename):
-    datepart = force_text(now().strftime("%Y/%m/%d"))
+    datepart = force_str(now().strftime("%Y/%m/%d"))
     return os.path.join(datepart, get_valid_filename(filename))
 
 

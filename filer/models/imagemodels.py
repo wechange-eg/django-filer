@@ -8,7 +8,7 @@ from datetime import datetime
 from django.conf import settings
 from django.db import models
 from django.utils.timezone import get_current_timezone, make_aware, now
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 
 from ..utils.compatibility import GTE_DJANGO_1_10
 from .abstract import BaseImage

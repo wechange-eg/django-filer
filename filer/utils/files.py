@@ -12,7 +12,7 @@ from django.http.multipartparser import (
     exhaust,
 )
 from django.template.defaultfilters import slugify as slugify_django
-from django.utils.encoding import force_text
+from django.utils.encoding import force_str
 from django.utils.text import get_valid_filename as get_valid_filename_django
 from unidecode import unidecode
 
@@ -24,7 +24,7 @@ class UploadException(Exception):
 def handle_upload(request):
     if not request.method == "POST":
         raise UploadException("AJAX request not valid: must be POST")
-    if request.is_ajax():
+    if request.META.get('HTTP_X_REQUESTED_WITH') == 'XMLHttpRequest':
         # the file is stored raw in the request
         is_raw = True
         filename = request.GET.get('qqfile', False) or request.GET.get('filename', False) or ''
@@ -120,7 +120,7 @@ def handle_request_files_upload(request):
 
 
 def slugify(string):
-    return slugify_django(unidecode(force_text(string)))
+    return slugify_django(unidecode(force_str(string)))
 
 
 def get_valid_filename(s):
